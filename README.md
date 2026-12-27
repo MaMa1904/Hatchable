@@ -44,23 +44,44 @@ Reminders notify you only while the app is open.
 | iPhone or iPad | Open in Safari, tap **Share**, then **Add to Home Screen** |
 | Computer | Open in Chrome, Edge or Brave and click the install icon in the address bar |
 
-## Download from the command line
+## Download and run on your computer
 
-Needs [Node.js](https://nodejs.org) 20.9 or newer.
+> Just want to use it? [Open the app](https://mama1904.github.io/Hatchable/) and install it. You don't need to download anything.
 
-**With Git:**
+To run your own copy, first install [Node.js](https://nodejs.org) 20.9 or newer. The first run needs internet.
 
-```bash
-git clone https://github.com/MaMa1904/Hatchable.git && cd Hatchable && npm install && npm run build && npm start
+### Option 1: Download the ZIP (easiest)
+
+1. **[⬇️ Download Hatchable](https://github.com/MaMa1904/Hatchable/archive/refs/heads/main.zip)** and extract it.
+2. Open the extracted `Hatchable-main` folder.
+3. **Windows:** double-click `start.bat`. **macOS or Linux:** open a terminal in the folder and run `sh start.sh`.
+4. When it says it is ready, open <http://localhost:3000>.
+
+### Option 2: One command
+
+**Windows (PowerShell)**
+
+```powershell
+iwr https://github.com/MaMa1904/Hatchable/archive/refs/heads/main.zip -OutFile Hatchable.zip; Expand-Archive Hatchable.zip . -Force; cd Hatchable-main; .\start.bat
 ```
 
-**Without Git (Linux and macOS):**
+**macOS or Linux**
 
 ```bash
-curl -L https://github.com/MaMa1904/Hatchable/archive/refs/heads/main.tar.gz | tar xz && cd Hatchable-main && npm install && npm run build && npm start
+curl -L https://github.com/MaMa1904/Hatchable/archive/refs/heads/main.tar.gz | tar xz && cd Hatchable-main && sh start.sh
 ```
 
-Then open <http://localhost:3000>.
+### Option 3: Git (any system)
+
+```bash
+git clone https://github.com/MaMa1904/Hatchable.git
+cd Hatchable
+npm install
+npm run build
+npm start
+```
+
+Keep the terminal open while you use the app. Press `Ctrl+C` to stop it.
 
 ## Built with
 
