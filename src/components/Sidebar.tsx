@@ -26,7 +26,7 @@ export default function Sidebar({ data, update, tab, setTab, now }: ViewProps & 
       </div>
       <div className={`${open ? 'block' : 'hidden'} md:block mt-3 space-y-0.5`}>
         {tabs.map(([label, id, anchor, icon]) => (
-          <button key={label} aria-current={current === label} className={`btn w-full !py-2.5 !border-transparent text-left !text-base flex items-center gap-4 ${current === label ? 'primary' : ''}`} onClick={() => {
+          <button key={label} aria-current={current === label} className={`btn w-full !py-1.5 !border-transparent text-left !text-base flex items-center gap-4 ${current === label ? 'primary' : ''}`} onClick={() => {
             setTab(id); setActive(label); setOpen(false);
             setTimeout(() => (anchor ? document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) : undefined), 50);
           }}>
@@ -34,9 +34,9 @@ export default function Sidebar({ data, update, tab, setTab, now }: ViewProps & 
             <span className="flex-1">{label}</span>{id === 'reminders' && count > 0 && <span className="rounded-full bg-rose-700 text-white px-2 text-xs">{count}</span>}
           </button>
         ))}
-        <button className={`btn w-full !py-2.5 !border-transparent !text-base text-left ${tab === 'settings' ? 'primary' : ''}`} onClick={() => { setTab('settings'); setOpen(false); }}>⚙︎&emsp;Settings</button>
+        <button className={`btn w-full !py-1.5 !border-transparent !text-base text-left ${tab === 'settings' ? 'primary' : ''}`} onClick={() => { setTab('settings'); setOpen(false); }}>⚙︎&emsp;Settings</button>
       </div>
-      <div className="hidden md:block flex-1 min-h-0 mt-2 -mx-4 -mb-4"><Art name="cat" className="size-full object-cover object-bottom [mask-image:linear-gradient(transparent,black_20%)]" /></div>
+      <div className="hidden md:block flex-1 min-h-0 mt-2 -mx-4 -mb-4"><Art name="cat" className="size-full object-cover [object-position:50%_85%] [mask-image:linear-gradient(transparent,black_8%)]" /></div>
     </aside>
   );
 }
